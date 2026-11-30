@@ -40,6 +40,56 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500&text=%E4%BA%94%E6%9E%9D%E8%8A%B3%E6%AD%A6&display=swap" rel="stylesheet">
 <style>
+/* Gia Phả Vũ Tộc — brand tokens v1.0 (22/10/2026)
+   Nguồn chuẩn: BRAND.md. Giữ nguyên tên biến đang có trong template/style.css; chỉ thêm các biến đánh dấu MỚI. */
+:root{
+  /* Thương hiệu (MỚI) */
+  --navy:#1f3a5f;
+  --gold-on-navy:#d4b06a;
+  --cream:#f3efe6;
+  --font-display:'Lora', Georgia, serif;
+  --font-ui:'Be Vietnam Pro', -apple-system, 'Segoe UI', sans-serif;
+  --icon-son:#7a1f1d;
+  --mo-son-hi:#bf4338;
+  --mo-son:#a8322a;
+  --mo-son-lo:#7e211b;
+  --mo-son-co:#7a1f1d;
+
+  /* Lõi */
+  --gold:#b08a3c; --gold-ink:#86622a; --gold-rule:#d5bd8a; --gold-bg:#f8f0dc;
+  --charcoal:#1f242c; --header-top:#efebe2; --page-bg:#f2f3f1; --paper:#ffffff;
+
+  /* Phả hệ */
+  --blue:#2b5a8f; --blue-bg:#e4edf7; --card-m:#eef3f9; --card-m-line:#d6e1ee; --av-m-bg:#d8e5f3;
+  --green:#2e6e50; --green-bg:#e1f0e7; --card-f:#edf5f0; --card-f-line:#d3e5da; --av-f-bg:#d4eadd;
+  --grey:#7a818d; --line:#cfd4dc; --card-line:#dde2e9;
+  --spouse-bg:#fbfcfd; --bio-bg:#fbf7ef; --quote-bg:#fdfbf6;
+
+  /* Mực chữ */
+  --ink:#22262e; --ink-name:#1f2430; --ink-body:#363b45; --ink-note:#4a505b; --ink-meta:#646b77; --ink-quote:#3f4550;
+
+  /* Thang chữ */
+  --fs-h1:30px; --fs-h2:24px; --fs-name:16px; --fs-spouse:15px;
+  --fs-quote:14.5px; --fs-note:13px; --fs-meta:12.5px; --fs-tag:12px;
+
+  /* Khoảng cách và bo góc */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:26px; --sp-7:36px; --sp-8:48px;
+  --r-note:7px; --r-card:10px; --r-block:16px; --r-pill:999px;
+  --shadow:0 1px 2px rgba(20,30,50,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#9fbbe0;   /* chữ nhấn; nền logo vẫn giữ #1f3a5f */
+    --gold:#c7a45a; --gold-ink:#d6b876; --gold-rule:#6f5d33; --gold-bg:#2b2517;
+    --charcoal:#0c0e12; --header-top:#1c1b18; --page-bg:#14171c; --paper:#1c2027;
+    --blue:#86aedc; --blue-bg:#23303f; --card-m:#1d242e; --card-m-line:#2c3846; --av-m-bg:#263446;
+    --green:#7bbd9b; --green-bg:#21302a; --card-f:#1c2622; --card-f-line:#2b3a32; --av-f-bg:#22352c;
+    --grey:#8c939e; --line:#3b414b; --card-line:#2d323b;
+    --spouse-bg:#171a20; --bio-bg:#221f19; --quote-bg:#1e1f22;
+    --ink:#e4e6ea; --ink-name:#e8eaee; --ink-body:#c9cdd4; --ink-note:#b6bcc6; --ink-meta:#959ca8; --ink-quote:#c3c8d0;
+    --shadow:none;
+  }
+}
   :root{
     /* ════════ BẢNG MÀU — chế độ sáng ════════
        Nguyên tắc chống mỏi mắt:
@@ -55,11 +105,6 @@
     --cream:#f3efe6;
     --font-display:'Lora', Georgia, serif;
     --font-ui:'Be Vietnam Pro', -apple-system, 'Segoe UI', sans-serif;
-    --icon-son:#7a1f1d;
-    --mo-son-hi:#bf4338;
-    --mo-son:#a8322a;
-    --mo-son-lo:#7e211b;
-    --mo-son-co:#7a1f1d;
 
     --blue:#2b5a8f;      --blue-bg:#e4edf7;
     --blue2:#5279a8;
@@ -137,11 +182,6 @@
       /* ── Nhận diện thương hiệu chuẩn (BRAND.md v1.0) ── */
       --navy:#9fbbe0;   /* chữ nhấn; nền logo luôn giữ #1f3a5f */
       --gold-on-navy:#d4b06a;
-      --icon-son:#e26257;
-      --mo-son-hi:#ff8a7a;
-      --mo-son:#e86a5e;
-      --mo-son-lo:#c4483d;
-      --mo-son-co:#bd473d;
 
       --blue:#86aedc;   --blue-bg:#23303f;
       --blue2:#7097c4;
@@ -4905,7 +4945,7 @@ body:not(.is-tab-genealogy) .pin-home,.is-standalone .pin-home{display:none;}
 <li class="tim-mo-item">  <div class="tim-mo-main">    <div class="tim-mo-who"><span class="tim-mo-name">Vũ Đức Tiên</span><span class="tim-mo-doi">Đời 8</span></div>    <div class="tim-mo-desc">Khu lăng Cụ Bá Tiên, thôn Miếu, xã Thụy Chính</div>  </div>  <div class="tim-mo-act"><a class="btn-mo-nav" href="https://maps.google.com/?q=20.580978,106.472449+(Khu+Lăng+Cụ+Bá+Tiên)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span>Chỉ đường</span></a></div></li>
 <li class="tim-mo-item">  <div class="tim-mo-main">    <div class="tim-mo-who"><span class="tim-mo-name">Vũ Đức Trạch</span><span class="tim-mo-doi">Đời 9</span></div>    <div class="tim-mo-desc">Ngay bên trái mộ Cụ Thủy Tổ</div>  </div>  <div class="tim-mo-act"><a class="btn-mo-nav" href="https://maps.google.com/?q=20.582148,106.473948+(Mộ+Cụ+Vũ+Đức+Trạch+-+Cụ+Thế+Long)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span>Chỉ đường</span></a></div></li>
 <li class="tim-mo-item">  <div class="tim-mo-main">    <div class="tim-mo-who"><span class="tim-mo-name">Vũ Lợi Thiệp</span><span class="tim-mo-doi">Đời 9</span></div>    <div class="tim-mo-desc">Ngay cạnh mộ Cụ Đôn Thục và Cụ Huyền Thành</div>  </div>  <div class="tim-mo-act"><a class="btn-mo-nav" href="https://maps.google.com/?q=20.581366,106.474186+(Mộ+Cụ+Vũ+Lợi+Thiệp+-+Cụ+Tổng+Tiềm)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span>Chỉ đường</span></a></div></li>
-<li class="tim-mo-item">  <div class="tim-mo-main">    <div class="tim-mo-who"><span class="tim-mo-name">Gia đình ông Vũ Đức Linh</span></div>    <div class="tim-mo-desc">Cạnh mộ bà Vũ Thị Nhung</div>  </div>  <div class="tim-mo-act"><a class="btn-mo-nav" href="https://maps.google.com/?q=20.582140,106.474725+(Mộ+Phần+Gia+Đình+Ông+Vũ+Đức+Linh)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span>Chỉ đường</span></a></div></li>
+<li class="tim-mo-item">  <div class="tim-mo-main">    <div class="tim-mo-who"><span class="tim-mo-name">Khu mộ gia đình ông Vũ Đức Linh</span></div>    <div class="tim-mo-desc">Xây sẵn cho gia đình. Liền phía chân là phần mộ bà Vũ Thị Nhung và chồng, ông Phạm Hữu Chiến.</div>  </div>  <div class="tim-mo-act"><a class="btn-mo-nav" href="https://maps.google.com/?q=20.582140,106.474725+(Khu+Mộ+Gia+Đình+Ông+Vũ+Đức+Linh)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span>Chỉ đường</span></a></div></li>
 </ul>
       </div>
     </section>
