@@ -55,6 +55,11 @@
     --cream:#f3efe6;
     --font-display:'Lora', Georgia, serif;
     --font-ui:'Be Vietnam Pro', -apple-system, 'Segoe UI', sans-serif;
+    --icon-son:#7a1f1d;
+    --mo-son-hi:#bf4338;
+    --mo-son:#a8322a;
+    --mo-son-lo:#7e211b;
+    --mo-son-co:#7a1f1d;
 
     --blue:#2b5a8f;      --blue-bg:#e4edf7;
     --blue2:#5279a8;
@@ -132,6 +137,11 @@
       /* ── Nhận diện thương hiệu chuẩn (BRAND.md v1.0) ── */
       --navy:#9fbbe0;   /* chữ nhấn; nền logo luôn giữ #1f3a5f */
       --gold-on-navy:#d4b06a;
+      --icon-son:#e26257;
+      --mo-son-hi:#ff8a7a;
+      --mo-son:#e86a5e;
+      --mo-son-lo:#c4483d;
+      --mo-son-co:#bd473d;
 
       --blue:#86aedc;   --blue-bg:#23303f;
       --blue2:#7097c4;
@@ -1280,24 +1290,11 @@
     border-bottom:1px solid rgba(180,138,60,.25);
   }
   .gio-head-icon{
-    --gio-flame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1C13.6 3.7 18.2 7.5 18.2 12.4C18.2 16.1 15.4 19 12 19C8.6 19 5.8 16.1 5.8 12.4C5.8 9.6 7.5 7.3 8.9 5.9C9.1 7.7 9.9 8.9 11 9.4C10.5 6.5 11.1 3.5 12 1ZM12 17.4C10.4 17.4 9.3 16.2 9.3 14.7C9.3 13.1 10.7 11.9 12 10.3C13.3 11.9 14.7 13.1 14.7 14.7C14.7 16.2 13.6 17.4 12 17.4Z'/%3E%3Crect x='7.5' y='20.6' width='9' height='1.6' rx='.8'/%3E%3C/svg%3E");
-    flex:none;position:relative;align-self:flex-start;margin:2px 0 0;
-    width:34px;height:34px;border-radius:50%;
-    background:radial-gradient(circle at 50% 32%,#9c2e27 0%,#7a1f1d 55%,#5c1613 100%);
-    box-shadow:0 0 0 1px #fffaf0,0 0 0 2px #c4a052,0 2px 8px rgba(122,31,29,.22);
+    flex:none;align-self:flex-start;margin:2px 0 0;
+    width:34px;height:34px;
+    display:flex;align-items:center;justify-content:center;
   }
-  .gio-head-icon svg{display:none;}
-  .gio-head-icon::after{
-    content:"";position:absolute;inset:2px;border-radius:50%;
-    border:1px solid rgba(253,230,138,.30);
-  }
-  .gio-head-icon::before{
-    content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;
-    transform:translateY(-.5px);
-    background:linear-gradient(180deg,#fef3c7 0%,#e6bd62 100%);
-    -webkit-mask:var(--gio-flame) center/contain no-repeat;
-            mask:var(--gio-flame) center/contain no-repeat;
-  }
+  .gio-head-icon svg{width:32px;height:32px;display:block;}
   .gio-head-main{flex:1;min-width:0;}
   .gio-head-title, .gio-sec-title{
     margin:0;font-family:'Lora',serif;font-size:18px;font-weight:700;line-height:1.35;
@@ -1630,9 +1627,8 @@
     .event-notice-head{padding:14px 14px 13px;gap:10px;}
     .gio-sec-head{padding:14px 14px 13px;gap:10px;}
     .ev-head-icon svg{width:16px;height:16px;padding:6px;border-radius:8px;}
-    .gio-head-icon{align-self:flex-start;width:28px;height:28px;margin:2px 0 0;box-shadow:0 0 0 1px #fffaf0,0 0 0 1.5px #c4a052,0 2px 6px rgba(122,31,29,.2);}
-    .gio-head-icon::after{inset:1.5px;}
-    .gio-head-icon::before{width:15px;height:15px;}
+    .gio-head-icon{align-self:flex-start;width:28px;height:28px;margin:2px 0 0;}
+    .gio-head-icon svg{width:26px;height:26px;}
     .ev-head-title, .gio-head-title, .gio-sec-title{font-size:16px;}
     .ev-head-sub, .gio-head-sub{display:block;font-size:12.5px;margin-top:5px;line-height:1.6;}
     .ev-head-sub .ev-sub-lead{margin-right:2px;}
@@ -2053,6 +2049,7 @@
   .gd-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
   .gd-box{background:var(--page-bg);border-radius:12px;padding:16px 18px;}
   .gd-box h4{font-family:'Lora',serif;font-size:16px;font-weight:700;color:var(--ink-name);margin:0 0 8px;}
+  .gd-box-icon{width:18px;height:18px;vertical-align:-3px;margin-right:5px;display:inline-block;}
   .gd-box p{font-size:15px;line-height:1.75;color:var(--ink-body);margin:0;text-wrap:wrap;}
 
   /* hỏi đáp — tắt nút ▸ tròn của cây phả hệ (quy tắc chung details > summary) */
@@ -3360,17 +3357,12 @@ body:not(.is-tab-genealogy) .pin-home,.is-standalone .pin-home{display:none;}
 /* ════════ KHU TÌM MỘ PHẦN (CUỐI TAB LỊCH GIỖ) ════════ */
 .tim-mo-sec{margin-top:24px;margin-bottom:36px;}
 .tim-mo-head-icon{
-  flex:none;position:relative;align-self:flex-start;margin:2px 0 0;
-  width:34px;height:34px;border-radius:50%;
-  background:radial-gradient(circle at 50% 32%,#1e3a5f 0%,#142842 55%,#0d1a2d 100%);
-  box-shadow:0 0 0 1px #fffaf0,0 0 0 2px #c4a052,0 2px 8px rgba(30,58,95,.22);
+  flex:none;align-self:flex-start;margin:2px 0 0;
+  width:34px;height:34px;
   display:flex;align-items:center;justify-content:center;
 }
-.tim-mo-head-icon::after{
-  content:"";position:absolute;inset:2px;border-radius:50%;
-  border:1px solid rgba(253,230,138,.30);pointer-events:none;
-}
-.tim-mo-head-icon svg{width:18px;height:18px;color:#fef3c7;display:block;position:relative;z-index:1;}
+.tim-mo-head-icon svg{width:32px;height:32px;display:block;}
+.tim-mo-head-icon .i-sm{display:none;}
 .tim-mo-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;}
 .tim-mo-item{
   display:flex;align-items:center;justify-content:space-between;gap:16px;
@@ -3398,8 +3390,10 @@ body:not(.is-tab-genealogy) .pin-home,.is-standalone .pin-home{display:none;}
 .btn-mo-nav:hover,.btn-mo-nav:active{background:#fdfaf3;border-color:var(--gold,#b08a3c);color:var(--ink-name);}
 @media (max-width:680px){
   .tim-mo-sec{border-radius:14px;margin-bottom:24px;}
-  .tim-mo-head-icon{width:28px;height:28px;margin:2px 0 0;box-shadow:0 0 0 1px #fffaf0,0 0 0 1.5px #c4a052,0 2px 6px rgba(30,58,95,.2);}
-  .tim-mo-head-icon svg{width:15px;height:15px;}
+  .tim-mo-head-icon{width:28px;height:28px;margin:2px 0 0;}
+  .tim-mo-head-icon svg{width:26px;height:26px;}
+  .tim-mo-head-icon .i-lg{display:none;}
+  .tim-mo-head-icon .i-sm{display:block;}
 }
 @media (max-width:480px){
   .tim-mo-item{flex-direction:column;align-items:stretch;gap:12px;padding:12px 14px;}
@@ -3409,7 +3403,7 @@ body:not(.is-tab-genealogy) .pin-home,.is-standalone .pin-home{display:none;}
 <noscript><style>.notes-wrap{grid-template-rows:1fr;opacity:1;visibility:visible;transition:none}.card-body .more{display:none}</style></noscript>
 </head>
 <body class="is-tab-genealogy">
-<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><defs><symbol id="gi-male"><circle cx="10" cy="14" r="5"/><path d="M13.6 10.4 19 5M14 5h5v5"/></symbol><symbol id="gi-female"><circle cx="12" cy="8.5" r="5"/><path d="M12 13.5v7M9 17.5h6"/></symbol><symbol id="gi-knot"><circle cx="9" cy="7" r="5.5" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="7" r="5.5" stroke="currentColor" stroke-width="2"/></symbol><symbol id="gi-share"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></symbol><symbol id="gi-edit"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol><symbol id="gi-chev-d"><path d="M6 9l6 6 6-6"/></symbol><symbol id="gi-chev-r"><path d="M9 6l6 6-6 6"/></symbol><symbol id="gi-tree"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M5 16.5v-2.5h14v2.5"/></symbol><symbol id="gi-pin"><path d="M12 2a8 8 0 0 0-8 8c0 5.4 7 11.5 7.3 11.8a1 1 0 0 0 1.4 0c.3-.3 7.3-6.4 7.3-11.8a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="gm-ball" cx=".38" cy=".32" r=".82"><stop offset="0" style="stop-color:var(--mo-son-hi)"/><stop offset=".55" style="stop-color:var(--mo-son)"/><stop offset="1" style="stop-color:var(--mo-son-lo)"/></radialGradient><linearGradient id="gm-needle" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7b818a"/><stop offset=".45" stop-color="#cfd2d7"/><stop offset="1" stop-color="#80868f"/></linearGradient><radialGradient id="gm-shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3a0e0c" stop-opacity=".34"/><stop offset=".65" stop-color="#3a0e0c" stop-opacity=".12"/><stop offset="1" stop-color="#3a0e0c" stop-opacity="0"/></radialGradient><radialGradient id="gm-shadow-sm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3a0e0c" stop-opacity=".45"/><stop offset=".65" stop-color="#3a0e0c" stop-opacity=".16"/><stop offset="1" stop-color="#3a0e0c" stop-opacity="0"/></radialGradient><linearGradient id="gm-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ead08e"/><stop offset="1" style="stop-color:var(--gold-on-navy)"/></linearGradient><symbol id="gi-male"><circle cx="10" cy="14" r="5"/><path d="M13.6 10.4 19 5M14 5h5v5"/></symbol><symbol id="gi-female"><circle cx="12" cy="8.5" r="5"/><path d="M12 13.5v7M9 17.5h6"/></symbol><symbol id="gi-knot"><circle cx="9" cy="7" r="5.5" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="7" r="5.5" stroke="currentColor" stroke-width="2"/></symbol><symbol id="gi-share"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></symbol><symbol id="gi-edit"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol><symbol id="gi-chev-d"><path d="M6 9l6 6 6-6"/></symbol><symbol id="gi-chev-r"><path d="M9 6l6 6-6 6"/></symbol><symbol id="gi-tree"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M5 16.5v-2.5h14v2.5"/></symbol><symbol id="gi-pin"><path d="M12 2a8 8 0 0 0-8 8c0 5.4 7 11.5 7.3 11.8a1 1 0 0 0 1.4 0c.3-.3 7.3-6.4 7.3-11.8a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="gi-mo-phan" viewBox="0 0 24 24"><ellipse cx="12.9" cy="21.35" rx="4.2" ry="1" fill="url(#gm-shadow)"/><path d="M11.2 13.3h1.6l-.58 7.7a.22.22 0 0 1-.44 0z" fill="url(#gm-needle)"/><ellipse cx="12" cy="13.45" rx="1.45" ry=".5" style="fill:var(--mo-son-co)"/><circle cx="12" cy="8.2" r="5.6" fill="url(#gm-ball)"/><path d="M8.6 6.6a4.2 4.2 0 0 1 3.1-2.75" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".42"/><path d="M10.65 10.35h2.7V7.85a1.35 1.35 0 0 0-2.7 0z" fill="url(#gm-gold)"/><rect x="10.15" y="10.25" width="3.7" height=".75" rx=".3" fill="url(#gm-gold)"/></symbol><symbol id="gi-mo-phan-sm" viewBox="0 0 24 24"><ellipse cx="12.9" cy="21.35" rx="4.6" ry="1.2" fill="url(#gm-shadow-sm)"/><path d="M11.05 13.3h1.9l-.73 7.7a.22.22 0 0 1-.44 0z" fill="url(#gm-needle)"/><ellipse cx="12" cy="13.45" rx="1.45" ry=".5" style="fill:var(--mo-son-co)"/><circle cx="12" cy="8.2" r="5.6" fill="url(#gm-ball)"/><path d="M10.65 10.35h2.7V7.85a1.35 1.35 0 0 0-2.7 0z" fill="url(#gm-gold)"/><rect x="10.15" y="10.25" width="3.7" height=".75" rx=".3" fill="url(#gm-gold)"/></symbol><symbol id="gi-huong" viewBox="0 0 24 24"><path fill-rule="evenodd" style="fill:var(--icon-son)" d="M12 1C13.6 3.7 18.2 7.5 18.2 12.4C18.2 16.1 15.4 19 12 19C8.6 19 5.8 16.1 5.8 12.4C5.8 9.6 7.5 7.3 8.9 5.9C9.1 7.7 9.9 8.9 11 9.4C10.5 6.5 11.1 3.5 12 1ZM12 17.4C10.4 17.4 9.3 16.2 9.3 14.7C9.3 13.1 10.7 11.9 12 10.3C13.3 11.9 14.7 13.1 14.7 14.7C14.7 16.2 13.6 17.4 12 17.4Z"/><path style="fill:var(--gold)" transform="translate(12 14.3) scale(.62) translate(-12 -14.3)" d="M12 17.4C10.4 17.4 9.3 16.2 9.3 14.7C9.3 13.1 10.7 11.9 12 10.3C13.3 11.9 14.7 13.1 14.7 14.7C14.7 16.2 13.6 17.4 12 17.4Z"/><rect x="7.5" y="20.6" width="9" height="1.6" rx=".8" style="fill:var(--gold)"/></symbol></defs></svg>
 
 <header>
   <button type="button" id="pin-home" class="pin-home" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg><span>Ghim ra màn hình</span></button>
@@ -4866,8 +4860,8 @@ body:not(.is-tab-genealogy) .pin-home,.is-standalone .pin-home{display:none;}
       <div class="ev-hero-aside">
         <div class="ev-today-card" data-al-today>
           <div class="ev-today-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 6 6 0 0 1 0-12 3 3 0 0 0 0-6"/></svg><span>HÔM NAY (ÂM LỊCH)</span></div>
-          <div class="ev-today-lunar">Ngày 16 tháng 10 năm Bính Ngọ</div>
-          <div class="ev-today-solar">Thứ ba, 24/11/2026 (dương lịch)</div>
+          <div class="ev-today-lunar">Ngày 22 tháng 10 năm Bính Ngọ</div>
+          <div class="ev-today-solar">Thứ hai, 30/11/2026 (dương lịch)</div>
         </div>
       </div>
     </div>
@@ -4883,7 +4877,7 @@ body:not(.is-tab-genealogy) .pin-home,.is-standalone .pin-home{display:none;}
     </div>
     <section class="gio-sec">
       <div class="gio-sec-head">
-        <div class="gio-head-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c1.2 2.8 4.5 5.5 4.5 9.8a6.5 6.5 0 0 1-13 0c0-3.6 2.8-6.8 4.2-9.8.8 2 2.2 3.5 4.3 0z"/><path d="M12 18.5a3 3 0 0 0 3-3c0-1.8-1.2-2.8-3-4.5-1.8 1.7-3 2.7-3 4.5a3 3 0 0 0 3 3z" fill="currentColor" fill-opacity="0.32"/></svg></div>
+        <div class="gio-head-icon" aria-hidden="true"><svg aria-hidden="true"><use href="#gi-huong"/></svg></div>
         <div class="gio-head-main">
           <h3 class="gio-head-title gio-sec-title">II. Ngày Giỗ &amp; Mộ Phần Các Cụ Tiên Tổ</h3>
           <p class="gio-head-sub">Tưởng nhớ ngày húy nhật và nơi an nghỉ của các bậc Tiên Tổ qua các đời để con cháu dâng hương tri ân.</p>
@@ -4898,7 +4892,7 @@ body:not(.is-tab-genealogy) .pin-home,.is-standalone .pin-home{display:none;}
     </section>
     <section class="gio-sec tim-mo-sec" id="sec-tim-mo">
       <div class="gio-sec-head">
-        <div class="tim-mo-head-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div class="tim-mo-head-icon" aria-hidden="true"><svg class="i-lg" aria-hidden="true"><use href="#gi-mo-phan"/></svg><svg class="i-sm" aria-hidden="true"><use href="#gi-mo-phan-sm"/></svg></div>
         <div class="gio-head-main">
           <h3 class="gio-head-title gio-sec-title">Tìm mộ phần</h3>
           <p class="gio-head-sub">Chạm Chỉ đường để mở Google Maps.</p>
@@ -5024,7 +5018,7 @@ body:not(.is-tab-genealogy) .pin-home,.is-standalone .pin-home{display:none;}
         <div class="gd-box"><h4>📖 Lịch sử</h4><p>Lược sử Vũ Tộc Thái Bình: cội nguồn từ Cụ Thủy Tổ, Ngành trưởng, Ngũ Chi Phương, tộc ước và trục thời gian. Bên cạnh tên các cụ có nút <b>“Xem trên Phả hệ”</b> để mở đúng chỗ trên cây.</p></div>
         <div class="gd-box"><h4>🗓️ Lịch giỗ</h4><p>Ngày <b>Thanh Minh</b> tụ họp toàn tộc và ngày giỗ các cụ (âm lịch). Chọn xem <b>“Theo tháng âm lịch”</b> hoặc <b>“Theo đời”</b>. Trang tự đổi ra ngày <b>dương lịch</b> của lần giỗ tới và đếm “còn mấy ngày”; tháng hiện tại được đánh dấu <b>“Tháng này”</b>. Mỗi dòng cụ hiển thị ngày giỗ, tên, năm mất và ngày dương lịch lần tới.</p></div>
       </div>
-      <div class="gd-box" style="margin-top:10px"><h4>📍 Tìm mộ phần & Chỉ đường Google Maps</h4><p>Ở cuối tab Lịch giỗ có khu riêng <b>“Tìm mộ phần”</b> lưu vị trí nơi an táng các cụ do Ban biên soạn cập nhật. Bà con chỉ cần chạm nút <b>“Chỉ đường”</b> cạnh tên cụ — điện thoại sẽ tự mở Google Maps dẫn đường chính xác về tận nơi (rất thuận tiện cho con cháu ở xa về quê dâng hương dịp Tết, Thanh minh).</p></div>
+      <div class="gd-box" style="margin-top:10px"><h4><svg class="gd-box-icon" aria-hidden="true"><use href="#gi-mo-phan-sm"/></svg>Tìm mộ phần & Chỉ đường Google Maps</h4><p>Ở cuối tab Lịch giỗ có khu riêng <b>“Tìm mộ phần”</b> lưu vị trí nơi an táng các cụ do Ban biên soạn cập nhật. Bà con chỉ cần chạm nút <b>“Chỉ đường”</b> cạnh tên cụ — điện thoại sẽ tự mở Google Maps dẫn đường chính xác về tận nơi (rất thuận tiện cho con cháu ở xa về quê dâng hương dịp Tết, Thanh minh).</p></div>
         </div>
       </details>
       <details class="gd-acc" id="gd-bao-tin" name="gd">
