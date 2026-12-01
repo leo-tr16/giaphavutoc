@@ -3410,6 +3410,17 @@ body:not(.is-tab-genealogy) .pin-home,.is-standalone .pin-home{display:none;}
   border:1px solid rgba(180,138,60,.28);border-radius:14px;
   box-shadow:0 1px 3px rgba(20,30,50,.03);
 }
+.tim-mo-body{display:flex;align-items:flex-start;gap:14px;flex:1;min-width:0;}
+.tim-mo-thumb-btn{
+  flex:none;width:80px;height:80px;padding:0;margin:0;
+  border:1px solid var(--card-line);border-radius:var(--r-card,10px);
+  background:var(--page-bg);overflow:hidden;cursor:pointer;display:block;
+  -webkit-tap-highlight-color:transparent;
+  transition:border-color .15s ease,transform .15s ease;
+}
+.tim-mo-thumb-btn:hover,.tim-mo-thumb-btn:active{border-color:var(--gold,#b08a3c);}
+.tim-mo-thumb-btn:focus-visible{outline:2px solid var(--gold,#b08a3c);outline-offset:2px;}
+.tim-mo-thumb{display:block;width:80px;height:80px;object-fit:cover;}
 .tim-mo-main{flex:1;min-width:0;}
 .tim-mo-who{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px;}
 .tim-mo-name{font-family:'Lora',serif;font-size:16px;font-weight:700;color:var(--ink-name);line-height:1.4;}
@@ -3428,6 +3439,46 @@ body:not(.is-tab-genealogy) .pin-home,.is-standalone .pin-home{display:none;}
 }
 .btn-mo-nav svg{width:16px;height:16px;flex:none;}
 .btn-mo-nav:hover,.btn-mo-nav:active{background:#fdfaf3;border-color:var(--gold,#b08a3c);color:var(--ink-name);}
+.mo-dlg{
+  padding:0;border:0;margin:auto;
+  max-width:min(92vw,720px);max-height:92dvh;
+  background:transparent;color:var(--ink);overflow:visible;
+}
+.mo-dlg::backdrop{background:rgba(15,18,24,.72);}
+.mo-dlg-box{
+  display:flex;flex-direction:column;max-height:92dvh;
+  background:var(--paper);border:1px solid var(--gold-rule);
+  border-radius:14px;overflow:hidden;
+  box-shadow:0 12px 36px rgba(15,18,24,.28);
+}
+.mo-dlg-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 12px 10px 16px;
+  background:var(--header-top);border-bottom:1px solid var(--card-line);
+}
+.mo-dlg-cap{
+  font-family:'Lora',serif;font-size:15.5px;font-weight:600;
+  color:var(--ink-name);line-height:1.35;text-align:left;text-wrap:wrap;
+  min-width:0;flex:1;
+}
+.mo-dlg-close{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;min-width:68px;padding:0 14px;
+  font-family:'Be Vietnam Pro',sans-serif;font-size:13.5px;font-weight:600;
+  color:var(--ink-name);background:var(--paper);
+  border:1px solid var(--card-line);border-radius:999px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.mo-dlg-close:hover,.mo-dlg-close:active{border-color:var(--gold);background:var(--gold-bg);}
+.mo-dlg-close:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.mo-dlg-fig{
+  margin:0;padding:12px;display:flex;align-items:center;justify-content:center;
+  background:var(--page-bg);overflow:auto;
+}
+.mo-dlg-img{
+  display:block;max-width:100%;max-height:calc(92dvh - 96px);
+  width:auto;height:auto;object-fit:contain;border-radius:8px;
+}
 @media (max-width:680px){
   .tim-mo-sec{border-radius:14px;margin-bottom:24px;}
   .tim-mo-head-icon{width:28px;height:28px;margin:2px 0 0;}
@@ -3437,7 +3488,21 @@ body:not(.is-tab-genealogy) .pin-home,.is-standalone .pin-home{display:none;}
 }
 @media (max-width:480px){
   .tim-mo-item{flex-direction:column;align-items:stretch;gap:12px;padding:12px 14px;}
+  .tim-mo-body{gap:12px;}
   .btn-mo-nav{width:100%;min-height:44px;}
+}
+@media (prefers-color-scheme: dark){
+  .tim-mo-sec .gio-sec-body{background:var(--page-bg);}
+  .tim-mo-item{background:var(--paper);border-color:var(--gold-rule);box-shadow:none;}
+  .tim-mo-doi{color:var(--gold-ink);background:rgba(199,164,90,.16);}
+  .tim-mo-thumb-btn{border-color:var(--card-line);background:var(--page-bg);}
+  .btn-mo-nav{background:var(--page-bg);border-color:var(--gold-rule);box-shadow:none;}
+  .btn-mo-nav:hover,.btn-mo-nav:active{background:var(--gold-bg);border-color:var(--gold);color:var(--ink-name);}
+  .mo-dlg::backdrop{background:rgba(0,0,0,.8);}
+  .mo-dlg-box{box-shadow:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  .tim-mo-thumb-btn{transition:none;}
 }
 </style>
 <noscript><style>.notes-wrap{grid-template-rows:1fr;opacity:1;visibility:visible;transition:none}.card-body .more{display:none}</style></noscript>
@@ -4900,8 +4965,8 @@ body:not(.is-tab-genealogy) .pin-home,.is-standalone .pin-home{display:none;}
       <div class="ev-hero-aside">
         <div class="ev-today-card" data-al-today>
           <div class="ev-today-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 6 6 0 0 1 0-12 3 3 0 0 0 0-6"/></svg><span>HÔM NAY (ÂM LỊCH)</span></div>
-          <div class="ev-today-lunar">Ngày 22 tháng 10 năm Bính Ngọ</div>
-          <div class="ev-today-solar">Thứ hai, 30/11/2026 (dương lịch)</div>
+          <div class="ev-today-lunar">Ngày 23 tháng 10 năm Bính Ngọ</div>
+          <div class="ev-today-solar">Thứ ba, 01/12/2026 (dương lịch)</div>
         </div>
       </div>
     </div>
@@ -4939,15 +5004,26 @@ body:not(.is-tab-genealogy) .pin-home,.is-standalone .pin-home{display:none;}
         </div>
       </div>
       <div class="gio-sec-body">
-        <ul class="tim-mo-list"><li class="tim-mo-item">  <div class="tim-mo-main">    <div class="tim-mo-who"><span class="tim-mo-name">Vũ Đạo Chính</span><span class="tim-mo-doi">Đời 1</span></div>    <div class="tim-mo-desc">Lăng Tiên Tổ, thôn Miếu, xã Thụy Chính</div>  </div>  <div class="tim-mo-act"><a class="btn-mo-nav" href="https://maps.google.com/?q=20.582188,106.473925+(Mộ+Cụ+Thủy+Tổ+Vũ+Đạo+Chính)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span>Chỉ đường</span></a></div></li>
+        <ul class="tim-mo-list"><li class="tim-mo-item has-photo">  <div class="tim-mo-body">    <button type="button" class="tim-mo-thumb-btn" data-mo-full="assets/mo-phan/mo-p001.webp" data-mo-alt="Vũ Đạo Chính" data-mo-cap="Vũ Đạo Chính · Đời 1" aria-label="Xem ảnh lớn: Vũ Đạo Chính"><img class="tim-mo-thumb" src="assets/mo-phan/mo-p001-nho.webp" alt="Vũ Đạo Chính" width="80" height="80" loading="lazy" decoding="async"></button>    <div class="tim-mo-main">      <div class="tim-mo-who"><span class="tim-mo-name">Vũ Đạo Chính</span><span class="tim-mo-doi">Đời 1</span></div>      <div class="tim-mo-desc">Lăng Tiên Tổ, thôn Miếu, xã Thụy Chính</div>    </div>  </div>  <div class="tim-mo-act"><a class="btn-mo-nav" href="https://maps.google.com/?q=20.582188,106.473925+(Mộ+Cụ+Thủy+Tổ+Vũ+Đạo+Chính)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span>Chỉ đường</span></a></div></li>
 <li class="tim-mo-item">  <div class="tim-mo-main">    <div class="tim-mo-who"><span class="tim-mo-name">Huyền Thành</span><span class="tim-mo-doi">Đời 2</span></div>    <div class="tim-mo-desc">Sát mộ Cụ Đôn Thục, cạnh mộ Cụ Tổng Tiềm</div>  </div>  <div class="tim-mo-act"><a class="btn-mo-nav" href="https://maps.google.com/?q=20.581358,106.474143+(Mộ+Cụ+Huyền+Thành)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span>Chỉ đường</span></a></div></li>
 <li class="tim-mo-item">  <div class="tim-mo-main">    <div class="tim-mo-who"><span class="tim-mo-name">Đôn Thục</span><span class="tim-mo-doi">Đời 3</span></div>    <div class="tim-mo-desc">Sát mộ Cụ Huyền Thành</div>  </div>  <div class="tim-mo-act"><a class="btn-mo-nav" href="https://maps.google.com/?q=20.581358,106.474143+(Mộ+Cụ+Đôn+Thục)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span>Chỉ đường</span></a></div></li>
-<li class="tim-mo-item">  <div class="tim-mo-main">    <div class="tim-mo-who"><span class="tim-mo-name">Vũ Đức Tiên</span><span class="tim-mo-doi">Đời 8</span></div>    <div class="tim-mo-desc">Khu lăng Cụ Bá Tiên, thôn Miếu, xã Thụy Chính</div>  </div>  <div class="tim-mo-act"><a class="btn-mo-nav" href="https://maps.google.com/?q=20.580978,106.472449+(Khu+Lăng+Cụ+Bá+Tiên)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span>Chỉ đường</span></a></div></li>
-<li class="tim-mo-item">  <div class="tim-mo-main">    <div class="tim-mo-who"><span class="tim-mo-name">Vũ Đức Trạch</span><span class="tim-mo-doi">Đời 9</span></div>    <div class="tim-mo-desc">Ngay bên trái mộ Cụ Thủy Tổ</div>  </div>  <div class="tim-mo-act"><a class="btn-mo-nav" href="https://maps.google.com/?q=20.582148,106.473948+(Mộ+Cụ+Vũ+Đức+Trạch+-+Cụ+Thế+Long)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span>Chỉ đường</span></a></div></li>
+<li class="tim-mo-item">  <div class="tim-mo-main">    <div class="tim-mo-who"><span class="tim-mo-name">Vũ Đức Tiên</span><span class="tim-mo-doi">Đời 8</span></div>    <div class="tim-mo-desc">Khu lăng Cụ Bá Tiên, thôn Miếu, xã Thụy Chính</div>  </div>  <div class="tim-mo-act"><a class="btn-mo-nav" href="https://www.google.com/maps/search/?api=1&amp;query=20.580978,106.472449&amp;query_place_id=ChIJXZ7vSwD1NTERZUBswH0wg0w" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span>Chỉ đường</span></a></div></li>
+<li class="tim-mo-item has-photo">  <div class="tim-mo-body">    <button type="button" class="tim-mo-thumb-btn" data-mo-full="assets/mo-phan/mo-p116.webp" data-mo-alt="Vũ Đức Trạch" data-mo-cap="Vũ Đức Trạch · Đời 9" aria-label="Xem ảnh lớn: Vũ Đức Trạch"><img class="tim-mo-thumb" src="assets/mo-phan/mo-p116-nho.webp" alt="Vũ Đức Trạch" width="80" height="80" loading="lazy" decoding="async"></button>    <div class="tim-mo-main">      <div class="tim-mo-who"><span class="tim-mo-name">Vũ Đức Trạch</span><span class="tim-mo-doi">Đời 9</span></div>      <div class="tim-mo-desc">Ngay bên trái mộ Cụ Thủy Tổ</div>    </div>  </div>  <div class="tim-mo-act"><a class="btn-mo-nav" href="https://maps.google.com/?q=20.582148,106.473948+(Mộ+Cụ+Vũ+Đức+Trạch+-+Cụ+Thế+Long)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span>Chỉ đường</span></a></div></li>
 <li class="tim-mo-item">  <div class="tim-mo-main">    <div class="tim-mo-who"><span class="tim-mo-name">Vũ Lợi Thiệp</span><span class="tim-mo-doi">Đời 9</span></div>    <div class="tim-mo-desc">Ngay cạnh mộ Cụ Đôn Thục và Cụ Huyền Thành</div>  </div>  <div class="tim-mo-act"><a class="btn-mo-nav" href="https://maps.google.com/?q=20.581366,106.474186+(Mộ+Cụ+Vũ+Lợi+Thiệp+-+Cụ+Tổng+Tiềm)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span>Chỉ đường</span></a></div></li>
-<li class="tim-mo-item">  <div class="tim-mo-main">    <div class="tim-mo-who"><span class="tim-mo-name">Khu mộ gia đình ông Vũ Đức Linh</span></div>    <div class="tim-mo-desc">Xây sẵn cho gia đình. Liền phía chân là phần mộ bà Vũ Thị Nhung (chị gái ông Linh) và chồng, ông Phạm Hữu Chiến.</div>  </div>  <div class="tim-mo-act"><a class="btn-mo-nav" href="https://maps.google.com/?q=20.582140,106.474725+(Khu+Mộ+Gia+Đình+Ông+Vũ+Đức+Linh)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span>Chỉ đường</span></a></div></li>
+<li class="tim-mo-item has-photo">  <div class="tim-mo-body">    <button type="button" class="tim-mo-thumb-btn" data-mo-full="assets/mo-phan/mo-gia-dinh-ong-linh.webp" data-mo-alt="Khu mộ gia đình ông Vũ Đức Linh" data-mo-cap="Khu mộ gia đình ông Vũ Đức Linh" aria-label="Xem ảnh lớn: Khu mộ gia đình ông Vũ Đức Linh"><img class="tim-mo-thumb" src="assets/mo-phan/mo-gia-dinh-ong-linh-nho.webp" alt="Khu mộ gia đình ông Vũ Đức Linh" width="80" height="80" loading="lazy" decoding="async"></button>    <div class="tim-mo-main">      <div class="tim-mo-who"><span class="tim-mo-name">Khu mộ gia đình ông Vũ Đức Linh</span></div>      <div class="tim-mo-desc">Xây sẵn cho gia đình. Liền phía chân là phần mộ bà Vũ Thị Nhung (chị gái ông Linh) và chồng, ông Phạm Hữu Chiến.</div>    </div>  </div>  <div class="tim-mo-act"><a class="btn-mo-nav" href="https://maps.google.com/?q=20.582140,106.474725+(Khu+Mộ+Gia+Đình+Ông+Vũ+Đức+Linh)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span>Chỉ đường</span></a></div></li>
 </ul>
       </div>
+      <dialog class="mo-dlg" id="mo-photo-dlg" aria-labelledby="mo-dlg-cap">
+        <div class="mo-dlg-box">
+          <div class="mo-dlg-bar">
+            <span class="mo-dlg-cap" id="mo-dlg-cap"></span>
+            <button type="button" class="mo-dlg-close" data-mo-close aria-label="Đóng ảnh">Đóng</button>
+          </div>
+          <figure class="mo-dlg-fig">
+            <img class="mo-dlg-img" id="mo-dlg-img" alt="" decoding="async">
+          </figure>
+        </div>
+      </dialog>
     </section>
   </div>
 </div>
@@ -5548,6 +5624,28 @@ var AL=(function(){
   });
   if(best){ best.el.classList.add('is-next'); }
   panel.querySelectorAll('.gio-month[data-month]').forEach(function(m){ if(+m.getAttribute('data-month')===L[1]) m.classList.add('is-now'); });
+
+  /* Hộp thoại <dialog> gốc xem ảnh mộ phần cỡ lớn: bấm ảnh nhỏ mở, nút Đóng / Esc / chạm nền để đóng */
+  var moDlg=document.getElementById('mo-photo-dlg');
+  if(moDlg){
+    var moImg=document.getElementById('mo-dlg-img'), moCap=document.getElementById('mo-dlg-cap');
+    panel.addEventListener('click',function(e){
+      var b=e.target.closest('.tim-mo-thumb-btn');
+      if(!b) return;
+      var full=b.getAttribute('data-mo-full'); if(!full) return;
+      moImg.src=full;
+      moImg.alt=b.getAttribute('data-mo-alt')||'';
+      moCap.textContent=b.getAttribute('data-mo-cap')||'';
+      if(typeof moDlg.showModal==='function') moDlg.showModal();
+      else moDlg.setAttribute('open','');
+    });
+    moDlg.addEventListener('click',function(e){
+      if(e.target===moDlg || e.target.closest('[data-mo-close]')){
+        if(typeof moDlg.close==='function') moDlg.close();
+        else moDlg.removeAttribute('open');
+      }
+    });
+  }
 })();
 </script>
 <script>
