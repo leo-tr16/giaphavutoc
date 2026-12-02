@@ -3355,32 +3355,6 @@ header{position:relative;}
   .find-mo{transition:none;}
 }
 
-/* ════════ DẢI NHẢY NHANH TAB LỊCH GIỖ (THANH MINH · VỊ TRÍ MỘ PHẦN · NGÀY GIỖ) ════════ */
-.ev-jump{
-  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
-  gap:8px;margin:-8px auto 26px;padding:0;
-}
-.ev-jump-chip{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  min-height:40px;padding:0 15px;
-  font-family:'Be Vietnam Pro',sans-serif;font-size:13px;font-weight:600;line-height:1.2;
-  color:var(--ink-name);background:var(--paper);
-  border:1px solid var(--gold-rule);border-radius:999px;
-  text-decoration:none;white-space:nowrap;
-  box-shadow:0 1px 2px rgba(20,30,50,.04);
-  -webkit-tap-highlight-color:transparent;
-  transition:border-color .15s ease,background-color .15s ease,color .15s ease;
-}
-.ev-jump-chip:hover,.ev-jump-chip:active{
-  border-color:var(--gold);background:var(--gold-bg);color:var(--ink-name);
-}
-.ev-jump-chip:focus-visible{outline:2px solid var(--blue2);outline-offset:2px;}
-.ev-jump-n{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-width:20px;height:20px;padding:0 6px;border-radius:999px;
-  background:var(--gold-bg);color:var(--gold-ink);
-  font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;
-}
 #sec-thanh-minh,#sec-tim-mo,#sec-ngay-gio{
   scroll-margin-top:calc(68px + env(safe-area-inset-top,0px));
 }
@@ -3472,8 +3446,6 @@ header{position:relative;}
   width:auto;height:auto;object-fit:contain;border-radius:8px;
 }
 @media (max-width:680px){
-  .ev-jump{margin:-4px auto 20px;gap:6px;padding:0 4px;}
-  .ev-jump-chip{min-height:40px;padding:0 12px;font-size:12.5px;}
   .tim-mo-sec{border-radius:14px;margin-bottom:24px;}
   .tim-mo-head-icon{width:28px;height:28px;margin:2px 0 0;}
   .tim-mo-head-icon svg{width:26px;height:26px;}
@@ -3486,9 +3458,6 @@ header{position:relative;}
   .btn-mo-nav{width:100%;min-height:44px;}
 }
 @media (prefers-color-scheme: dark){
-  .ev-jump-chip{background:var(--paper);color:var(--ink-name);border-color:var(--gold-rule);box-shadow:none;}
-  .ev-jump-chip:hover,.ev-jump-chip:active{background:var(--gold-bg);border-color:var(--gold);color:var(--ink-name);}
-  .ev-jump-n{background:var(--gold-bg);color:var(--gold-ink);}
   .gio-sec{background:var(--page-bg);border-color:var(--gold-rule);box-shadow:none;}
   .gio-sec-head{background:linear-gradient(180deg,var(--gold-bg),var(--paper));border-bottom-color:var(--gold-rule);}
   .gio-switch{background:var(--paper);border-color:var(--gold-rule);}
@@ -3504,7 +3473,7 @@ header{position:relative;}
   .mo-dlg-box{box-shadow:none;}
 }
 @media (prefers-reduced-motion:reduce){
-  .ev-jump-chip,.tim-mo-thumb-btn{transition:none;}
+  .tim-mo-thumb-btn{transition:none;}
 }
 </style>
 <noscript><style>.notes-wrap{grid-template-rows:1fr;opacity:1;visibility:visible;transition:none}.card-body .more{display:none}</style></noscript>
@@ -4972,11 +4941,6 @@ header{position:relative;}
         </div>
       </div>
     </div>
-    <nav class="ev-jump" aria-label="Đi nhanh trong mục Lịch giỗ">
-      <a class="ev-jump-chip" href="#sec-thanh-minh" data-tab="panel-events" data-scroll="sec-thanh-minh">Thanh Minh</a>
-      <a class="ev-jump-chip" href="#sec-tim-mo" data-tab="panel-events" data-scroll="sec-tim-mo"><span>Vị trí mộ phần</span><span class="ev-jump-n">7</span></a>
-      <a class="ev-jump-chip" href="#sec-ngay-gio" data-tab="panel-events" data-scroll="sec-ngay-gio">Ngày giỗ</a>
-    </nav>
     <section class="event-notice" id="sec-thanh-minh">
       <div class="event-notice-head">
         <div class="ev-head-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
@@ -5139,9 +5103,9 @@ header{position:relative;}
         <div class="gd-body">
       <div class="gd-two">
         <div class="gd-box"><h4>📖 Lịch sử</h4><p>Lược sử Vũ Tộc Thái Bình: cội nguồn từ Cụ Thủy Tổ, Ngành trưởng, Ngũ Chi Phương, tộc ước và trục thời gian. Bên cạnh tên các cụ có nút <b>“Xem trên Phả hệ”</b> để mở đúng chỗ trên cây.</p></div>
-        <div class="gd-box"><h4>🗓️ Lịch giỗ</h4><p>Gồm 3 phần theo thứ tự: <b>Đại lễ Tết Thanh Minh</b>, <b>Vị trí mộ phần</b> và <b>Ngày giỗ Tiên Tổ</b> — đầu tab có sẵn 3 nút nhảy nhanh để đi thẳng tới từng phần. Ở phần Ngày giỗ, bà con có thể xem <b>“Theo tháng âm lịch”</b> hoặc <b>“Theo đời”</b>; trang tự đổi ra ngày <b>dương lịch</b> của lần giỗ tới, đếm “còn mấy ngày” và đánh dấu <b>“Tháng này”</b>.</p></div>
+        <div class="gd-box"><h4>🗓️ Lịch giỗ</h4><p>Gồm 3 phần theo thứ tự: <b>Đại lễ Tết Thanh Minh</b>, <b>Vị trí mộ phần</b> và <b>Ngày giỗ Tiên Tổ</b>. Ở phần Ngày giỗ, bà con có thể xem <b>“Theo tháng âm lịch”</b> hoặc <b>“Theo đời”</b>; trang tự đổi ra ngày <b>dương lịch</b> của lần giỗ tới, đếm “còn mấy ngày” và đánh dấu <b>“Tháng này”</b>.</p></div>
       </div>
-      <div class="gd-box" style="margin-top:10px"><h4><svg class="gd-box-icon" aria-hidden="true"><use href="#gi-mo-phan-sm"/></svg>Vị trí mộ phần & Chỉ đường Google Maps</h4><p>Nằm ngay dưới mục Thanh Minh trong tab Lịch giỗ (hoặc bấm nút <b>“Tìm vị trí mộ phần”</b> ở đầu trang / nút nhảy nhanh <b>“Vị trí mộ phần”</b>) là danh sách vị trí nơi an táng các cụ do Ban biên soạn cập nhật. Bà con chỉ cần chạm nút <b>“Chỉ đường”</b> cạnh tên cụ — điện thoại sẽ tự mở Google Maps dẫn đường chính xác về tận nơi (rất thuận tiện cho con cháu ở xa về quê dâng hương dịp Tết, Thanh minh). Với các phần mộ có ảnh kèm theo, bà con chạm vào ảnh nhỏ bên trái để xem ảnh phóng to.</p></div>
+      <div class="gd-box" style="margin-top:10px"><h4><svg class="gd-box-icon" aria-hidden="true"><use href="#gi-mo-phan-sm"/></svg>Vị trí mộ phần & Chỉ đường Google Maps</h4><p>Nằm ngay dưới mục Thanh Minh trong tab Lịch giỗ (hoặc bấm nút <b>“Tìm vị trí mộ phần”</b> ở đầu trang) là danh sách vị trí nơi an táng các cụ do Ban biên soạn cập nhật. Bà con chỉ cần chạm nút <b>“Chỉ đường”</b> cạnh tên cụ — điện thoại sẽ tự mở Google Maps dẫn đường chính xác về tận nơi (rất thuận tiện cho con cháu ở xa về quê dâng hương dịp Tết, Thanh minh). Với các phần mộ có ảnh kèm theo, bà con chạm vào ảnh nhỏ bên trái để xem ảnh phóng to.</p></div>
         </div>
       </details>
       <details class="gd-acc" id="gd-bao-tin" name="gd">
@@ -5176,7 +5140,7 @@ header{position:relative;}
       <details class="gd-qa"><summary>Thứ tự anh chị em trong gia đình được sắp xếp thế nào?</summary><p>Các con được xếp theo thứ tự sinh (anh/chị trước, em sau). Trường hợp cha có nhiều đời vợ (chính thất, kế thất) thì các con của bà cả xếp trước, kế đến các con của bà hai, bà ba — trong mỗi bà lại theo thứ tự năm sinh.</p></details>
       <details class="gd-qa"><summary>Ngày giỗ là âm lịch hay dương lịch?</summary><p>Ngày giỗ ghi theo âm lịch như gia phả gốc. Thẻ Lịch giỗ tự đổi sang dương lịch cho năm nay để tiện ghi lịch.</p></details>
       <details class="gd-qa"><summary>Đời của tôi là đời thứ mấy?</summary><p>Tìm tên mình (hoặc tên cha), nhìn nhãn “Đời …” trên thẻ. Con của người Đời 11 là Đời 12.</p></details>
-      <details class="gd-qa"><summary>Làm sao để tìm đường tới nơi an táng mộ các cụ?</summary><p>Bà con mở tab “Lịch giỗ”, chạm nút nhảy nhanh “Vị trí mộ phần” (ngay dưới mục Thanh Minh), hoặc bấm nút “Tìm vị trí mộ phần” ở đầu trang. Tại tên của cụ mình muốn đến viếng, chạm nút “Chỉ đường” — điện thoại sẽ tự mở ứng dụng Google Maps dẫn đường tới tận nơi. Với các phần mộ có ảnh kèm theo, bà con chạm vào ảnh nhỏ bên trái để xem ảnh phóng to.</p></details>
+      <details class="gd-qa"><summary>Làm sao để tìm đường tới nơi an táng mộ các cụ?</summary><p>Bà con mở tab “Lịch giỗ” và xem khu “Vị trí mộ phần” ngay dưới mục Thanh Minh, hoặc bấm nút “Tìm vị trí mộ phần” ở đầu trang. Tại tên của cụ mình muốn đến viếng, chạm nút “Chỉ đường” — điện thoại sẽ tự mở ứng dụng Google Maps dẫn đường tới tận nơi. Với các phần mộ có ảnh kèm theo, bà con chạm vào ảnh nhỏ bên trái để xem ảnh phóng to.</p></details>
       <details class="gd-qa"><summary>Gửi trang gia phả cho người thân thế nào?</summary><p>Gửi đường link trang (như link đang mở). Muốn gửi thẳng tới một người: mở “Chi tiết” của người đó → “Chia sẻ”.</p></details>
         </div>
       </details>
